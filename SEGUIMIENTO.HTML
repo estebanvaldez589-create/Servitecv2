@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguimiento | Servitec</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="SERVITEC.CSS">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-ryme fixed-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="SERVITEC.HTML">
+            <img src="servitec.png" alt="SERVITEC0" class="logo" width="100"> SERVITEC
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link " href="SERVITEC.HTML">INICIO</a></li>
+                <li class="nav-item"><a class="nav-link" href="COTIZACION.HTML">Registro</a></li>
+                <li class="nav-item"><a class="nav-link active" href="SEGUIMIENTO.HTML">Seguimiento</a></li>
+                <li class="nav-item"><a class="nav-link" href="CONTACTOS.HTML">Contacto</a></li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<main class="flex-grow-1 py-5 bg-light">
+
+  <div class="container">
+
+   <div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+
+    <div class="card shadow-lg border-0 text-center p-4 rounded-4 folio-card">
+      <h4 class="mb-3 fw-bold">Consulta tu servicio</h4>
+
+      <input type="text" id="folioInput" class="form-control form-control-lg mb-3"
+             placeholder="Ingresa tu número de folio">
+
+      <button class="btn btn-primary btn-lg w-100"
+              onclick="buscarFolio()">Consultar</button>
+    </div>
+
+  </div>
+</div>
+
+    <div id="resultado" class="card shadow-lg mt-5 p-4 d-none">
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="mb-0">Detalles del Servicio</h5>
+        <span id="badgeEstado" class="badge fs-6"></span>
+      </div>
+
+      <div class="progress mb-4" style="height: 20px;">
+        <div id="barraProgreso" class="progress-bar progress-bar-striped progress-bar-animated">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Cliente:</strong> <span id="cliente"></span></p>
+          <p><strong>Equipo:</strong> <span id="equipo"></span></p>
+          <p><strong>Diagnóstico:</strong> <span id="diagnostico"></span></p>
+        </div>
+
+        <div class="col-md-6">
+          <p><strong>Reparación:</strong> <span id="reparacion"></span></p>
+          <p><strong>Estado:</strong> <span id="estado"></span></p>
+          <p><strong>Costo Total:</strong> $<span id="costo"></span></p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="footer text-center py-4">
+  <h5>SERVITEC</h5>
+  <p>Soluciones Tecnológicas Profesionales</p>
+  <small>© 2026 Servitec | Equipo 2</small>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function buscarFolio() {
+
+  const folio = document.getElementById("folioInput").value.trim();
+  const resultado = document.getElementById("resultado");
+  const barra = document.getElementById("barraProgreso");
+  const badge = document.getElementById("badgeEstado");
+
+  const baseDatos = {
+    "1234": {
+      cliente: "Juan Pérez",
+      equipo: "Laptop HP Pavilion",
+      diagnostico: "Disco duro dañado",
+      reparacion: "Reemplazo de SSD 480GB",
+      estado: "Reparado",
+      costo: "2,500",
+      progreso: 100
+    },
+    "5678": {
+      cliente: "María López",
+      equipo: "PC Gamer",
+      diagnostico: "Fuente defectuosa",
+      reparacion: "Pendiente aprobación",
+      estado: "En diagnóstico",
+      costo: "1,200",
+      progreso: 50
+    },
+    "9999": {
+      cliente: "Carlos Gómez",
+      equipo: "MacBook Pro",
+      diagnostico: "Pantalla dañada",
+      reparacion: "Esperando refacción",
+      estado: "En espera",
+      costo: "3,800",
+      progreso: 25
+    }
+  };
+
+  if(baseDatos[folio]) {
+
+    const data = baseDatos[folio];
+
+    resultado.classList.remove("d-none");
+    resultado.scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById("cliente").innerText = data.cliente;
+    document.getElementById("equipo").innerText = data.equipo;
+    document.getElementById("diagnostico").innerText = data.diagnostico;
+    document.getElementById("reparacion").innerText = data.reparacion;
+    document.getElementById("estado").innerText = data.estado;
+    document.getElementById("costo").innerText = data.costo;
+
+    barra.style.width = data.progreso + "%";
+    barra.innerText = data.progreso + "%";
+
+    // Cambiar colores según estado
+    if(data.estado === "Reparado"){
+      barra.className = "progress-bar bg-success progress-bar-striped";
+      badge.className = "badge bg-success";
+    } 
+    else if(data.estado === "En diagnóstico"){
+      barra.className = "progress-bar bg-warning progress-bar-striped progress-bar-animated";
+      badge.className = "badge bg-warning text-dark";
+    } 
+    else {
+      barra.className = "progress-bar bg-info progress-bar-striped progress-bar-animated";
+      badge.className = "badge bg-info";
+    }
+
+    badge.innerText = data.estado;
+
+  } else {
+    alert("❌ Folio no encontrado");
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+:root {
+    --azul-principal: #0047AB;
+    --gris-plateado: #e5e7eb;
+    --gris-texto: #555;
+}
+
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    padding-top: 90px;
+}
+
+
+.top-bar {
+    height: 6px;
+    background-color: var(--azul-principal);
+}
+
+
+.navbar-ryme {
+    background-color: var(--gris-plateado);
+    padding: 18px 0;
+    box-shadow: 0 2px 10px rgba(158, 158, 158, 0.05);
+}
+
+.logo-box {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background-color: var(--azul-principal);
+    margin-right: 8px;
+    transform: rotate(45deg);
+}
+
+.navbar-brand {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.navbar-ryme .nav-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gris-texto) !important;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+.navbar-ryme .nav-link:hover,
+.navbar-ryme .nav-link.active {
+    color: var(--azul-principal) !important;
+}
+
+
+.hero {
+    background: linear-gradient(rgba(0,71,171,0.75), rgba(0,71,171,0.75)),
+                url('https://images.unsplash.com/photo-1581091870627-3f89c6d9c0f4');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 0;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: bold;
+}
+
+.servicio-card {
+    border: none;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.servicio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.icon-servicio {
+    color: var(--azul-principal);
+}
+
+
+.nosotros {
+    background-color: #f8f9fa;
+}
+
+.nosotros p {
+    max-width: 700px;
+}
+
+
+.cta-final {
+    background-color: var(--azul-principal);
+    color: white;
+    padding: 70px 0;
+}
+
+.cta-final .btn {
+    color: var(--azul-principal);
+    font-weight: 600;
+}
+
+.footer {
+    background-color: #e5e7eb;
+    color: rgb(0, 0, 0);
+}
+.seguimiento-container {
+  padding-bottom: 80px;
+}
+
+.navbar-custom {
+  background-color: #000000 !important;
+  padding: 30px 0;
+}
+
+.seguimiento-card {
+  max-width: 650px;
+  background: white;
+  padding: 45px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-top: 6px solid #0047AB;
+}
+
+.resultado-box {
+  background: #e5e7eb;
+  padding: 20px;
+  border-radius: 8px;
+}
+.contact-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.form-control:focus {
+  border-color: #0047AB;
+  box-shadow: 0 0 0 0.2rem rgba(0,71,171,0.2);
+}
+
+.map-container {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
